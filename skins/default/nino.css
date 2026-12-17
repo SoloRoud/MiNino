@@ -1,0 +1,228 @@
+/* Nino clásico — rig SVG. El renderer pone en <svg id="nino"> las clases:
+   a-<ANIM> (animación) · x-<expresión> · face-l (mirando a la izquierda) · blink · mouth-on · twitch-l/twitch-r
+   y las variables --lx / --ly (hacia dónde mira, de -1 a 1). */
+
+#nino { overflow: visible; }
+#nino .pose { display: none; }
+#nino:is(.a-IDLE, .a-HAPPY, .a-SAD, .a-CURIOUS, .a-THINKING, .a-TALKING, .a-WORKING, .a-ERROR, .a-DRAGGED) #pose-sit { display: inline; }
+#nino:is(.a-WALK, .a-RUN) #pose-walk { display: inline; }
+#nino.a-SLEEP #pose-sleep { display: inline; }
+
+/* ── materiales ── */
+#nino .fur { fill: url(#furG); stroke: var(--fur-rim, #423b4f); stroke-width: 2.2; stroke-linejoin: round; }
+#nino .fur-far { fill: var(--fur-far, #121016); stroke: var(--fur-far-rim, #2f2a38); stroke-width: 2; }
+#nino .sheen { fill: #ffffff; opacity: 0.06; }
+#nino .shadow { fill: #000; opacity: 0.28; }
+#nino .tail-rim { fill: none; stroke: var(--fur-rim, #423b4f); stroke-width: 18.5; stroke-linecap: round; }
+#nino .tail-stroke { fill: none; stroke: var(--tail, #1d1a23); stroke-width: 14; stroke-linecap: round; }
+#nino .ear-in { fill: var(--ear-in, #7a2e45); }
+#nino .scarf { fill: url(#scarfG); stroke: var(--scarf-rim, #8f1726); stroke-width: 1.6; stroke-linejoin: round; }
+#nino .scarf-stripe { fill: none; stroke: var(--scarf-stripe, #f2b705); stroke-width: 2.2; stroke-linecap: round; opacity: 0.9; }
+#nino .scarf-knot { fill: var(--scarf-knot, #c41f33); stroke: var(--scarf-rim, #8f1726); stroke-width: 1.6; }
+#nino .fringe { fill: none; stroke: var(--scarf-2, #d62839); stroke-width: 2.4; stroke-linecap: round; }
+#nino .pupil { fill: #120f16; }
+#nino .glint { fill: #fff; }
+#nino .lid { fill: #221f29; transform-box: fill-box; transform-origin: 50% 0; transform: scaleY(0); transition: transform 0.09s ease-in; }
+#nino .eye-happy, #nino .eye-squint { fill: none; stroke: var(--eye-2, #f6c21c); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+#nino .eye-closed { fill: none; stroke: #9a93a6; stroke-width: 3; stroke-linecap: round; }
+#nino .nose { fill: #e88aa0; }
+#nino .mouth-closed { fill: none; stroke: #8b7484; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#nino .mouth-open { opacity: 0; }
+#nino .whiskers { fill: none; stroke: #8e889b; stroke-width: 1.5; stroke-linecap: round; opacity: 0.75; }
+#nino .blush { fill: #ff6f91; opacity: 0; transition: opacity 0.4s; }
+#nino .brow { fill: none; stroke: #9a93a6; stroke-width: 3; stroke-linecap: round; opacity: 0; }
+#nino .glow { opacity: 0; }
+#nino :is(.fx-glasses, .fx-work, .fx-think, .fx-question, .fx-error, .fx-happy, .fx-tear) { opacity: 0; transition: opacity 0.25s; }
+#nino .fx-glasses { fill: rgba(255, 230, 128, 0.08); stroke: #f2b705; stroke-width: 2.6; stroke-linecap: round; }
+#nino .fx-think circle { fill: #efe9e1; stroke: #423b4f; stroke-width: 1.5; }
+#nino .fx-question text { font: 800 36px ui-rounded, "SF Pro Rounded", system-ui, sans-serif; fill: #f6c21c; stroke: #1a1820; stroke-width: 2; paint-order: stroke; }
+#nino .fx-error text { font: 900 38px ui-rounded, system-ui, sans-serif; fill: #ef3b4e; stroke: #1a1820; stroke-width: 2; paint-order: stroke; }
+#nino .sweat, #nino .fx-tear { fill: #8fd3ff; stroke: #3d6f8f; stroke-width: 1; }
+#nino .puff { fill: #8e889b; opacity: 0.8; }
+#nino .spark { fill: #f6c21c; }
+#nino .heart { fill: #ef3b4e; }
+#nino .z { font: 800 22px ui-rounded, system-ui, sans-serif; fill: #c9c2d4; stroke: #1a1820; stroke-width: 1.5; paint-order: stroke; opacity: 0; }
+
+/* ── mirada (sigue al cursor) ── */
+#nino .pupil-wrap { transform: translate(calc(var(--lx, 0) * 5px), calc(var(--ly, 0) * 4px)); transition: transform 0.18s ease-out; }
+
+/* ── piezas con pivote ── */
+#nino #tail { transform-origin: 150px 208px; animation: tailSway 3.4s ease-in-out infinite; }
+#nino .sit-all { transform-origin: 120px 224px; }
+#nino .sit-body { transform-origin: 120px 222px; animation: breathe 3.8s ease-in-out infinite; }
+#nino #head { transform-origin: 120px 126px; animation: headIdle 6s ease-in-out infinite; transition: transform 0.3s; }
+#nino #ear-l { transform-origin: 97px 62px; transition: transform 0.25s; }
+#nino #ear-r { transform-origin: 143px 62px; transition: transform 0.25s; }
+#nino #scarf-end { transform-origin: 142px 139px; animation: scarfIdle 4s ease-in-out infinite; }
+#nino .paw { transform-box: fill-box; transform-origin: 50% 0; transition: transform 0.3s; }
+#nino .shadow { transform-box: fill-box; transform-origin: center; }
+
+@keyframes tailSway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(9deg); } }
+@keyframes tailWag { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(16deg); } }
+@keyframes breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.012, 0.988); } }
+@keyframes headIdle { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-2deg); } 70% { transform: rotate(2deg); } }
+@keyframes scarfIdle { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(4deg); } }
+
+/* parpadeo y orejas (controlados por el renderer) */
+#nino.blink .lid { transform: scaleY(1) !important; }
+#nino.twitch-l #ear-l { animation: twitchL 0.38s ease-in-out; }
+#nino.twitch-r #ear-r { animation: twitchR 0.38s ease-in-out; }
+@keyframes twitchL { 40% { transform: rotate(-16deg); } 70% { transform: rotate(5deg); } }
+@keyframes twitchR { 40% { transform: rotate(16deg); } 70% { transform: rotate(-5deg); } }
+
+/* ── expresiones (se combinan con cualquier animación sentado) ── */
+#nino.x-happy .blush { opacity: 0.45; }
+#nino.x-happy .mouth-closed { stroke: #b691a2; }
+#nino.x-sleepy .lid { transform: scaleY(0.52); }
+#nino.x-bored .lid { transform: scaleY(0.38); }
+#nino.x-bored .pupil-wrap { transform: translate(calc(var(--lx, 0) * 3px), 3px); }
+#nino.x-curious .pupil { transform: scaleX(1.5); }
+
+/* ── HAPPY: saltitos, ojos ^^, cola alegre ── */
+#nino.a-HAPPY .sit-all { animation: hop 0.72s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
+#nino.a-HAPPY #pose-sit > .shadow { animation: hopShadow 0.72s cubic-bezier(0.3, 0.7, 0.4, 1) infinite; }
+#nino.a-HAPPY #tail { animation: tailWag 0.42s ease-in-out infinite; }
+#nino.a-HAPPY :is(.eye-white, .pupil-wrap) { opacity: 0; }
+#nino.a-HAPPY .eye-happy { opacity: 1; }
+#nino.a-HAPPY .blush { opacity: 0.55; }
+#nino.a-HAPPY .mouth-closed { opacity: 0; }
+#nino.a-HAPPY .mouth-open { opacity: 1; }
+#nino.a-HAPPY .fx-happy { opacity: 1; }
+#nino.a-HAPPY .spark { transform-box: fill-box; transform-origin: center; animation: twinkle 0.9s ease-in-out infinite; }
+#nino.a-HAPPY .s2 { animation-delay: -0.45s; }
+#nino.a-HAPPY .heart { transform-box: fill-box; transform-origin: center; animation: floatUp 1.4s ease-out infinite; }
+#nino.a-HAPPY #ear-l { transform: rotate(-6deg); }
+#nino.a-HAPPY #ear-r { transform: rotate(6deg); }
+@keyframes hop { 0%, 100% { transform: translateY(0) scale(1.04, 0.96); } 40% { transform: translateY(-24px) scale(0.97, 1.04); } 70% { transform: translateY(-5px) scale(1, 1); } }
+@keyframes hopShadow { 0%, 100% { transform: scale(1); opacity: 0.28; } 40% { transform: scale(0.7); opacity: 0.15; } }
+@keyframes twinkle { 0%, 100% { transform: scale(0.6) rotate(0deg); opacity: 0.4; } 50% { transform: scale(1.15) rotate(20deg); opacity: 1; } }
+@keyframes floatUp { 0% { transform: translateY(6px) scale(0.7); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(-18px) scale(1); opacity: 0; } }
+
+/* ── SAD: orejas caídas, ojos entornados, lagrimita ── */
+#nino.a-SAD #ear-l { transform: rotate(-32deg) translateY(4px); }
+#nino.a-SAD #ear-r { transform: rotate(32deg) translateY(4px); }
+#nino.a-SAD #head { animation: none; transform: translateY(5px) rotate(-3deg); }
+#nino.a-SAD .lid { transform: scaleY(0.42); }
+#nino.a-SAD .pupil-wrap { transform: translate(0, 4px); }
+#nino.a-SAD .brow { opacity: 1; }
+#nino.a-SAD .fx-tear { opacity: 1; animation: tear 1.8s ease-in infinite; }
+#nino.a-SAD #tail { animation: none; transform: rotate(10deg); }
+#nino.a-SAD .mouth-closed { transform: translateY(2px) scaleY(-1); transform-box: fill-box; transform-origin: center; }
+@keyframes tear { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(16px); opacity: 0; } }
+
+/* ── CURIOUS: cabeza ladeada, pupilas grandes, interrogación ── */
+#nino.a-CURIOUS #head { animation: none; transform: rotate(13deg); }
+#nino.a-CURIOUS #ear-l { transform: rotate(4deg) scale(1.06); }
+#nino.a-CURIOUS #ear-r { transform: rotate(-4deg) scale(1.08); }
+#nino.a-CURIOUS .pupil { transform: scale(1.9, 0.85); }
+#nino.a-CURIOUS .fx-question { opacity: 1; }
+#nino.a-CURIOUS .fx-question text { animation: bob 1.1s ease-in-out infinite; }
+#nino.a-CURIOUS #tail { animation-duration: 1.6s; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+/* ── THINKING: mira arriba, burbujas de pensamiento ── */
+#nino.a-THINKING .pupil-wrap { transform: translate(4px, -6px); }
+#nino.a-THINKING #head { animation: none; transform: rotate(-5deg); }
+#nino.a-THINKING .fx-think { opacity: 1; }
+#nino.a-THINKING .fx-think circle { transform-box: fill-box; transform-origin: center; animation: thinkPulse 1.2s ease-in-out infinite; }
+#nino.a-THINKING .t2 { animation-delay: 0.2s !important; }
+#nino.a-THINKING .t3 { animation-delay: 0.4s !important; }
+#nino.a-THINKING #tail { animation-duration: 5s; }
+#nino.a-THINKING .lid { transform: scaleY(0.18); }
+@keyframes thinkPulse { 0%, 100% { transform: scale(0.7); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
+
+/* ── TALKING: boca (la mueve el renderer con .mouth-on) y cabeceo ── */
+#nino.a-TALKING #head { animation: talkBob 0.9s ease-in-out infinite; }
+#nino.mouth-on .mouth-closed { opacity: 0; }
+#nino.mouth-on .mouth-open { opacity: 1; }
+#nino.a-TALKING #tail { animation-duration: 2.2s; }
+@keyframes talkBob { 0%, 100% { transform: rotate(0deg) translateY(0); } 25% { transform: rotate(-2.5deg) translateY(-1px); } 75% { transform: rotate(2.5deg) translateY(-1px); } }
+
+/* ── WORKING: gafas, portátil y ojos leyendo ── */
+#nino.a-WORKING .fx-glasses, #nino.a-WORKING .fx-work { opacity: 1; }
+#nino.a-WORKING .glow { opacity: 1; animation: screenGlow 2.4s ease-in-out infinite; }
+#nino.a-WORKING .pupil-wrap { animation: reading 2.2s ease-in-out infinite; }
+#nino.a-WORKING .lid { transform: scaleY(0.22); }
+#nino.a-WORKING #head { animation: none; transform: translateY(4px); }
+#nino.a-WORKING .lid-glow { animation: screenGlow 1.2s steps(2) infinite; }
+#nino.a-WORKING #tail { animation-duration: 1.4s; }
+@keyframes reading { 0%, 100% { transform: translate(-3px, 5px); } 50% { transform: translate(3px, 5px); } }
+@keyframes screenGlow { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+
+/* ── ERROR: sacudida graciosa, cola esponjada, ojos >< ── */
+#nino.a-ERROR #head { animation: shake 0.45s ease-in-out infinite; }
+#nino.a-ERROR #ear-l { transform: rotate(-40deg); }
+#nino.a-ERROR #ear-r { transform: rotate(40deg); }
+#nino.a-ERROR :is(.eye-white, .pupil-wrap) { opacity: 0; }
+#nino.a-ERROR .eye-squint { opacity: 1; }
+#nino.a-ERROR .brow { opacity: 1; }
+#nino.a-ERROR .fx-error { opacity: 1; }
+#nino.a-ERROR .puff { transform-box: fill-box; transform-origin: center; animation: puff 1s ease-out infinite; }
+#nino.a-ERROR .p2 { animation-delay: 0.25s; }
+#nino.a-ERROR .p3 { animation-delay: 0.5s; }
+#nino.a-ERROR #tail { animation: tailWag 0.16s linear infinite; }
+#nino.a-ERROR #tail .tail-stroke { stroke-width: 22; }
+#nino.a-ERROR #tail .tail-rim { stroke-width: 27; }
+#nino.a-ERROR .mouth-closed { opacity: 0; }
+#nino.a-ERROR .mouth-open { opacity: 1; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px) rotate(-3deg); } 75% { transform: translateX(4px) rotate(3deg); } }
+@keyframes puff { 0% { transform: scale(0.4); opacity: 0.9; } 100% { transform: scale(1.5) translateY(-6px); opacity: 0; } }
+
+/* ── DRAGGED: colgando y balanceándose ── */
+#nino.a-DRAGGED .sit-all { transform-origin: 120px 40px; animation: swing 1.2s ease-in-out infinite; }
+#nino.a-DRAGGED #pose-sit > .shadow { transform: scale(0.55); opacity: 0.12; }
+#nino.a-DRAGGED .paw-l { transform: translateY(7px) rotate(5deg); }
+#nino.a-DRAGGED .paw-r { transform: translateY(7px) rotate(-5deg); }
+#nino.a-DRAGGED .pupil { transform: scale(1.6, 0.45); }
+#nino.a-DRAGGED .mouth-closed { opacity: 0; }
+#nino.a-DRAGGED .mouth-open { opacity: 1; transform-box: fill-box; transform-origin: center; transform: scale(0.75); }
+#nino.a-DRAGGED #ear-l { transform: rotate(-20deg); }
+#nino.a-DRAGGED #ear-r { transform: rotate(20deg); }
+#nino.a-DRAGGED #tail { animation: tailWag 0.6s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+
+/* ── WALK / RUN (pose de perfil) ── */
+#nino.face-l #pose-walk { transform: translate(240px, 0) scale(-1, 1); }
+#nino .walk-body { animation: walkBob 0.5s ease-in-out infinite; }
+#nino .leg-fn { transform-origin: 158px 172px; animation: legA 0.5s ease-in-out infinite alternate; }
+#nino .leg-bn { transform-origin: 93px 174px; animation: legA 0.5s ease-in-out infinite alternate-reverse; }
+#nino .leg-ff { transform-origin: 150px 168px; animation: legA 0.5s ease-in-out infinite alternate-reverse; }
+#nino .leg-bf { transform-origin: 83px 168px; animation: legA 0.5s ease-in-out infinite alternate; }
+#nino .wtail { transform-origin: 66px 160px; animation: tailSway 1s ease-in-out infinite; }
+#nino .scarf-end-w { transform-origin: 140px 134px; animation: flutter 0.35s ease-in-out infinite alternate; }
+#nino .whead { transform-origin: 160px 130px; animation: headIdle 1s ease-in-out infinite; }
+@keyframes walkBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes legA { from { transform: rotate(22deg); } to { transform: rotate(-22deg); } }
+@keyframes legRun { from { transform: rotate(42deg); } to { transform: rotate(-42deg); } }
+@keyframes flutter { from { transform: rotate(-5deg) scaleX(1); } to { transform: rotate(7deg) scaleX(1.08); } }
+
+#nino.a-RUN .walk-body { animation: runBob 0.2s ease-in-out infinite; transform-origin: 120px 200px; }
+#nino.a-RUN :is(.leg-fn, .leg-bn, .leg-ff, .leg-bf) { animation-name: legRun; animation-duration: 0.18s; }
+#nino.a-RUN .wtail { animation: none; transform: rotate(-38deg); }
+#nino.a-RUN .scarf-end-w { animation-duration: 0.12s; }
+#nino.a-RUN .whead { animation: none; transform: rotate(4deg); }
+@keyframes runBob { 0%, 100% { transform: translateY(0) scale(1.06, 0.95); } 50% { transform: translateY(-7px) scale(0.98, 1.03); } }
+
+/* ── SLEEP ── */
+#nino .sleep-breath { transform-origin: 120px 224px; animation: sleepBreath 3.6s ease-in-out infinite; }
+#nino.a-SLEEP .z { animation: zFloat 3.6s ease-in-out infinite; }
+#nino.a-SLEEP .z2 { animation-delay: 1.2s; }
+#nino.a-SLEEP .z3 { animation-delay: 2.4s; }
+@keyframes sleepBreath { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.015, 1.04); } }
+@keyframes zFloat { 0% { transform: translate(0, 8px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translate(14px, -16px); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #nino *, #nino { animation-duration: 0s !important; animation-iteration-count: 1 !important; }
+}
+
+/* ───── apariencia personalizada (ver pet/appearance.js) ───── */
+#nino.p-tabby .fur { fill: url(#pat-tabby); }
+#nino.p-spots .fur { fill: url(#pat-spots); }
+#nino.p-calico .fur { fill: url(#pat-calico); }
+#nino.p-tuxedo .fur { fill: url(#pat-tuxedo); }
+#nino.p-bicolor .fur { fill: url(#pat-bicolor); }
+#nino.p-tuxedo .paw .fur, #nino.p-tuxedo .leg .fur, #nino.p-tuxedo .leg .fur-far { fill: var(--pat); }
+#nino.p-pointed .ear .fur, #nino.p-pointed .ear-fur, #nino.p-pointed .paw .fur, #nino.p-pointed .leg .fur, #nino.p-pointed .leg .fur-far { fill: var(--point); stroke: var(--point-rim); }
+#nino.p-pointed .tail-stroke { stroke: var(--point); }
+#nino.p-pointed .tail-rim { stroke: var(--point-rim); }
+#nino.no-scarf .scarf, #nino.no-scarf .scarf-stripe, #nino.no-scarf .scarf-knot, #nino.no-scarf .fringe, #nino.no-scarf .scarf-g, #nino.no-scarf .scarf-end-w { display: none; }

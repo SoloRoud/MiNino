@@ -1,0 +1,273 @@
+<svg id="nino" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Nino, un gato negro con bufanda roja">
+  <defs>
+    <linearGradient id="furG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b2733" style="stop-color:var(--fur-1,#2b2733)"/>
+      <stop offset="0.55" stop-color="#1b1921" style="stop-color:var(--fur-2,#1b1921)"/>
+      <stop offset="1" stop-color="#141218" style="stop-color:var(--fur-3,#141218)"/>
+    </linearGradient>
+    <radialGradient id="eyeG" cx="0.45" cy="0.4" r="0.65">
+      <stop offset="0" stop-color="#ffe680" style="stop-color:var(--eye-1,#ffe680)"/>
+      <stop offset="0.6" stop-color="#f6c21c" style="stop-color:var(--eye-2,#f6c21c)"/>
+      <stop offset="1" stop-color="#d98e04" style="stop-color:var(--eye-3,#d98e04)"/>
+    </radialGradient>
+    <linearGradient id="scarfG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ef3b4e" style="stop-color:var(--scarf-1,#ef3b4e)"/>
+      <stop offset="1" stop-color="#b81d30" style="stop-color:var(--scarf-2,#b81d30)"/>
+    </linearGradient>
+    <radialGradient id="glowG" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd84d" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ffd84d" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Patrones del pelaje (los activa la clase p-<patrón> del SVG; colores por variables CSS) -->
+    <pattern id="pat-tabby" patternUnits="userSpaceOnUse" width="240" height="240">
+      <rect width="240" height="240" fill="url(#furG)"/>
+      <g fill="none" style="stroke:var(--pat)" stroke-width="6" stroke-linecap="round" opacity="0.82">
+        <path d="M120 42 L120 66 M108 44 L110 62 M132 44 L130 62"/>
+        <path d="M70 84 L88 88 M69 96 L87 98 M170 84 L152 88 M171 96 L153 98"/>
+        <path d="M79 140 Q92 146 100 142 M77 156 Q92 163 101 158 M78 172 Q92 179 100 174 M80 190 Q92 195 101 191"/>
+        <path d="M161 140 Q148 146 140 142 M163 156 Q148 163 139 158 M162 172 Q148 179 140 174 M160 190 Q148 195 139 191"/>
+        <path d="M98 196 L116 196 M124 196 L142 196 M98 208 L116 208 M124 208 L142 208"/>
+        <path d="M60 150 L170 148 M60 168 L172 166 M60 184 L168 184"/>
+      </g>
+    </pattern>
+    <pattern id="pat-spots" patternUnits="userSpaceOnUse" width="240" height="240">
+      <rect width="240" height="240" fill="url(#furG)"/>
+      <g style="fill:var(--pat)" opacity="0.85">
+        <circle cx="96" cy="64" r="5"/><circle cx="142" cy="58" r="4"/><circle cx="118" cy="82" r="3.5"/><circle cx="84" cy="100" r="4.5"/><circle cx="160" cy="96" r="5"/>
+        <circle cx="92" cy="146" r="6"/><circle cx="148" cy="152" r="5"/><circle cx="116" cy="168" r="7"/><circle cx="96" cy="190" r="5.5"/><circle cx="144" cy="196" r="6"/>
+        <circle cx="120" cy="206" r="4"/><circle cx="82" cy="174" r="4"/><circle cx="158" cy="176" r="4.5"/><circle cx="70" cy="128" r="5"/><circle cx="170" cy="130" r="4"/>
+        <circle cx="50" cy="150" r="6"/><circle cx="188" cy="160" r="6"/><circle cx="60" cy="190" r="5"/><circle cx="176" cy="186" r="5"/><circle cx="112" cy="148" r="3.5"/>
+      </g>
+    </pattern>
+    <pattern id="pat-calico" patternUnits="userSpaceOnUse" width="240" height="240">
+      <rect width="240" height="240" fill="url(#furG)"/>
+      <ellipse cx="92" cy="66" rx="26" ry="22" style="fill:var(--pat2)"/>
+      <ellipse cx="150" cy="104" rx="24" ry="20" style="fill:var(--pat)"/>
+      <ellipse cx="102" cy="168" rx="28" ry="32" style="fill:var(--pat2)"/>
+      <ellipse cx="152" cy="196" rx="24" ry="22" style="fill:var(--pat)"/>
+      <ellipse cx="118" cy="120" rx="20" ry="14" style="fill:var(--pat)"/>
+      <ellipse cx="60" cy="172" rx="22" ry="16" style="fill:var(--pat2)"/>
+      <ellipse cx="190" cy="150" rx="20" ry="22" style="fill:var(--pat)"/>
+    </pattern>
+    <pattern id="pat-tuxedo" patternUnits="userSpaceOnUse" width="240" height="240">
+      <rect width="240" height="240" fill="url(#furG)"/>
+      <g style="fill:var(--pat)">
+        <ellipse cx="120" cy="168" rx="24" ry="46"/>
+        <ellipse cx="120" cy="116" rx="26" ry="15"/>
+        <path d="M120 44 Q126 70 120 96 Q114 70 120 44Z"/>
+        <rect x="60" y="208" width="120" height="30"/>
+      </g>
+    </pattern>
+    <pattern id="pat-bicolor" patternUnits="userSpaceOnUse" width="240" height="240">
+      <rect width="240" height="240" fill="url(#furG)"/>
+      <g style="fill:var(--pat)">
+        <path d="M0 166 Q60 150 120 160 Q180 150 240 166 L240 240 L0 240Z"/>
+        <ellipse cx="120" cy="118" rx="38" ry="20"/>
+        <path d="M120 44 Q127 70 120 96 Q113 70 120 44Z"/>
+      </g>
+    </pattern>
+  </defs>
+
+  <!-- ═════════════ POSE SENTADO (IDLE, HAPPY, SAD, CURIOUS, THINKING, TALKING, WORKING, ERROR, DRAGGED) ═════════════ -->
+  <g id="pose-sit" class="pose">
+    <ellipse class="shadow" cx="120" cy="226" rx="60" ry="7"/>
+    <g class="sit-all">
+      <g id="tail" class="tail">
+        <path class="tail-rim" d="M150 208 C192 212 206 180 192 152 C184 136 190 122 202 124"/>
+        <path class="tail-stroke" d="M150 208 C192 212 206 180 192 152 C184 136 190 122 202 124"/>
+      </g>
+
+      <g class="sit-body">
+        <ellipse class="fur" cx="88" cy="208" rx="21" ry="14"/>
+        <ellipse class="fur" cx="152" cy="208" rx="21" ry="14"/>
+        <path class="fur" d="M120 112 C92 112 78 142 77 172 C76 202 86 222 120 222 C154 222 164 202 163 172 C162 142 148 112 120 112Z"/>
+        <path class="sheen" d="M106 142 Q120 134 134 142 Q132 172 120 180 Q108 172 106 142Z"/>
+        <g class="paw paw-l">
+          <rect class="fur" x="98" y="172" width="17" height="46" rx="8.5"/>
+          <ellipse class="fur" cx="106" cy="218" rx="12" ry="6.5"/>
+        </g>
+        <g class="paw paw-r">
+          <rect class="fur" x="125" y="172" width="17" height="46" rx="8.5"/>
+          <ellipse class="fur" cx="134" cy="218" rx="12" ry="6.5"/>
+        </g>
+      </g>
+
+      <g id="scarf" class="scarf-g">
+        <path class="scarf" d="M80 120 Q120 146 160 120 L162 134 Q120 162 78 134Z"/>
+        <path class="scarf-stripe" d="M80 128 Q120 154 161 128"/>
+        <g id="scarf-end" class="scarf-end">
+          <path class="scarf" d="M133 138 L128 176 Q138 181 147 175 L151 138Z"/>
+          <path class="scarf-stripe" d="M131 160 L148 160"/>
+          <path class="fringe" d="M131 177 L130 184 M136 179 L136 186 M141 179 L142 186 M146 176 L148 183"/>
+        </g>
+        <ellipse class="scarf-knot" cx="142" cy="139" rx="10" ry="8"/>
+      </g>
+
+      <g id="head" class="head">
+        <g id="ear-l" class="ear ear-l">
+          <path class="fur" d="M78 76 L82 22 Q84 17 89 21 L116 54Z"/>
+          <path class="ear-in" d="M87 62 L89 33 L107 54Z"/>
+        </g>
+        <g id="ear-r" class="ear ear-r">
+          <path class="fur" d="M162 76 L158 22 Q156 17 151 21 L124 54Z"/>
+          <path class="ear-in" d="M153 62 L151 33 L133 54Z"/>
+        </g>
+        <path class="fur" d="M120 40 C153 40 173 60 173 86 C173 100 167 110 161 116 L170 121 L155 121 C147 127 134 131 120 131 C106 131 93 127 85 121 L70 121 L79 116 C73 110 67 100 67 86 C67 60 87 40 120 40Z"/>
+        <ellipse class="sheen" cx="106" cy="57" rx="22" ry="8"/>
+        <ellipse class="glow" cx="120" cy="96" rx="52" ry="34" fill="url(#glowG)"/>
+
+        <path class="brow brow-l" d="M87 70 L110 63"/>
+        <path class="brow brow-r" d="M153 70 L130 63"/>
+
+        <g transform="translate(100 87)">
+          <g id="eye-l" class="eye">
+            <ellipse class="eye-white" rx="13" ry="15" fill="url(#eyeG)"/>
+            <g class="pupil-wrap">
+              <ellipse class="pupil" rx="4.2" ry="11"/>
+              <circle class="glint" cx="-4" cy="-6" r="3.4"/>
+              <circle class="glint" cx="4" cy="5" r="1.5"/>
+            </g>
+            <ellipse class="lid" rx="14.6" ry="16.6"/>
+            <path class="eye-happy" d="M-11 3 Q0 -9 11 3"/>
+            <path class="eye-squint" d="M-10 -8 L6 0 L-10 8"/>
+          </g>
+        </g>
+        <g transform="translate(140 87)">
+          <g id="eye-r" class="eye">
+            <ellipse class="eye-white" rx="13" ry="15" fill="url(#eyeG)"/>
+            <g class="pupil-wrap">
+              <ellipse class="pupil" rx="4.2" ry="11"/>
+              <circle class="glint" cx="-4" cy="-6" r="3.4"/>
+              <circle class="glint" cx="4" cy="5" r="1.5"/>
+            </g>
+            <ellipse class="lid" rx="14.6" ry="16.6"/>
+            <path class="eye-happy" d="M-11 3 Q0 -9 11 3"/>
+            <path class="eye-squint" d="M10 -8 L-6 0 L10 8"/>
+          </g>
+        </g>
+
+        <ellipse class="blush" cx="86" cy="107" rx="8" ry="4"/>
+        <ellipse class="blush" cx="154" cy="107" rx="8" ry="4"/>
+        <path class="nose" d="M114.5 102 Q120 99.5 125.5 102 L120 108Z"/>
+        <path id="mouth-closed" class="mouth-closed" d="M110 112 Q115 118 120 111.5 Q125 118 130 112"/>
+        <g id="mouth-open" class="mouth-open">
+          <path d="M110.5 111 Q120 107.5 129.5 111 Q128.5 125 120 126 Q111.5 125 110.5 111Z" fill="#4a0f1c" stroke="#6e5a66" stroke-width="1.4"/>
+          <ellipse cx="120" cy="121.5" rx="5.2" ry="3.2" fill="#e86a85"/>
+        </g>
+        <path class="whiskers" d="M93 106 L58 99 M93 110.5 L56 112 M147 106 L182 99 M147 110.5 L184 112"/>
+
+        <g class="fx-glasses">
+          <circle cx="100" cy="87" r="17.5"/>
+          <circle cx="140" cy="87" r="17.5"/>
+          <path d="M117.5 85 Q120 81 122.5 85"/>
+          <path d="M82.5 85 L72 80 M157.5 85 L168 80"/>
+        </g>
+      </g>
+
+      <g class="fx-work">
+        <path d="M76 150 L164 150 L172 200 L68 200Z" fill="#34303f" stroke="#57506a" stroke-width="2" stroke-linejoin="round"/>
+        <path class="lid-glow" d="M80 153 L160 153" stroke="#ffd84d" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="120" cy="174" r="7" fill="#d62839"/>
+        <circle cx="117.5" cy="171" r="1.6" fill="#ffe680"/>
+        <circle cx="122.5" cy="171" r="1.6" fill="#ffe680"/>
+        <path d="M60 200 L180 200 L186 210 L54 210Z" fill="#26232e" stroke="#57506a" stroke-width="2" stroke-linejoin="round"/>
+      </g>
+
+      <g class="fx-think">
+        <circle class="t1" cx="170" cy="54" r="3.5"/>
+        <circle class="t2" cx="183" cy="38" r="5.5"/>
+        <circle class="t3" cx="201" cy="18" r="9"/>
+      </g>
+      <g class="fx-question"><text x="172" y="54">?</text></g>
+      <g class="fx-error">
+        <text x="176" y="50">!</text>
+        <path class="sweat" d="M166 60 Q160 72 166 76 Q172 72 166 60Z"/>
+        <circle class="puff p1" cx="64" cy="44" r="7"/>
+        <circle class="puff p2" cx="54" cy="34" r="5"/>
+        <circle class="puff p3" cx="47" cy="22" r="3.5"/>
+      </g>
+      <g class="fx-happy">
+        <path class="spark s1" d="M44 64 L47 56 L50 64 L58 67 L50 70 L47 78 L44 70 L36 67Z"/>
+        <path class="spark s2" d="M190 70 L192 64 L194 70 L200 72 L194 74 L192 80 L190 74 L184 72Z"/>
+        <path class="heart" d="M186 36 C186 30 194 30 194 36 C194 30 202 30 202 36 C202 43 194 47 194 50 C194 47 186 43 186 36Z"/>
+      </g>
+      <path class="fx-tear" d="M90 102 Q85 112 90 116 Q95 112 90 102Z"/>
+    </g>
+  </g>
+
+  <!-- ═════════════ POSE CAMINANDO / CORRIENDO (de perfil, mirando a la derecha) ═════════════ -->
+  <g id="pose-walk" class="pose">
+    <ellipse class="shadow" cx="118" cy="226" rx="70" ry="7"/>
+    <g class="walk-body">
+      <g class="leg leg-bf"><rect class="fur-far" x="76" y="164" width="14" height="58" rx="7"/></g>
+      <g class="leg leg-ff"><rect class="fur-far" x="143" y="164" width="14" height="58" rx="7"/></g>
+      <g class="wtail">
+        <path class="tail-rim" d="M66 160 C42 156 34 130 44 108 C50 96 46 86 40 82"/>
+        <path class="tail-stroke" d="M66 160 C42 156 34 130 44 108 C50 96 46 86 40 82"/>
+      </g>
+      <path class="fur" d="M60 168 C56 146 74 132 104 132 L146 130 C166 130 178 146 175 166 C172 186 156 194 120 194 L92 194 C70 194 62 184 60 168Z"/>
+      <ellipse class="sheen" cx="108" cy="142" rx="30" ry="5.5"/>
+      <g class="leg leg-bn"><rect class="fur" x="85" y="170" width="17" height="53" rx="8.5"/></g>
+      <g class="leg leg-fn"><rect class="fur" x="150" y="168" width="17" height="55" rx="8.5"/></g>
+      <g class="scarf-end-w">
+        <path class="scarf" d="M142 130 L104 122 Q100 131 105 139 L140 142Z"/>
+        <path class="fringe" d="M104 124 L97 122 M103 130 L96 131 M104 136 L97 139"/>
+      </g>
+      <path class="scarf" d="M134 118 Q152 140 176 126 L180 140 Q152 156 130 132Z"/>
+      <path class="scarf-stripe" d="M132 125 Q152 148 178 133"/>
+      <g class="whead">
+        <path class="fur ear-fur" d="M148 94 L146 56 Q148 51 153 54 L175 82Z"/>
+        <path class="ear-in" d="M153 84 L152 63 L167 80Z"/>
+        <path class="fur ear-fur" d="M178 84 L194 55 Q197 52 199 56 L201 95Z"/>
+        <path class="ear-in" d="M185 82 L195 64 L196 87Z"/>
+        <path class="fur" d="M172 78 C196 78 211 94 211 112 C211 130 196 144 172 144 C150 144 134 130 134 112 C134 94 150 78 172 78Z"/>
+        <ellipse class="sheen" cx="162" cy="88" rx="17" ry="6"/>
+        <g transform="translate(160 107)">
+          <ellipse class="eye-white" rx="9" ry="12" fill="url(#eyeG)"/>
+          <ellipse class="pupil" cx="3" rx="3.4" ry="9"/>
+          <circle class="glint" cx="0" cy="-5" r="2.6"/>
+          <ellipse class="lid" rx="10.5" ry="13.5"/>
+        </g>
+        <g transform="translate(188 109)">
+          <ellipse class="eye-white" rx="11" ry="13.5" fill="url(#eyeG)"/>
+          <ellipse class="pupil" cx="4" rx="4" ry="10"/>
+          <circle class="glint" cx="0" cy="-6" r="3"/>
+          <ellipse class="lid" rx="12.5" ry="15"/>
+        </g>
+        <path class="nose" d="M204 123 Q209 121.5 212 123.5 L207.5 128.5Z"/>
+        <path class="mouth-closed" d="M199 132 Q203 136 207 131"/>
+        <path class="whiskers" d="M196 126 L232 118 M196 130 L234 131 M150 124 L128 117"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ═════════════ POSE DURMIENDO ═════════════ -->
+  <g id="pose-sleep" class="pose">
+    <ellipse class="shadow" cx="122" cy="226" rx="76" ry="7"/>
+    <g class="sleep-breath">
+      <path class="fur" d="M52 214 C46 182 80 164 128 164 C176 164 197 186 193 206 C191 220 176 224 120 224 C76 224 54 222 52 214Z"/>
+      <ellipse class="sheen" cx="140" cy="174" rx="34" ry="6"/>
+      <path class="tail-rim" d="M187 208 C198 226 150 231 112 227 C92 225 80 223 74 217"/>
+      <path class="tail-stroke" d="M187 208 C198 226 150 231 112 227 C92 225 80 223 74 217"/>
+      <g class="shead">
+        <path class="fur ear-fur" d="M53 174 L44 141 Q46 136 51 139 L75 159Z"/>
+        <path class="ear-in" d="M56 164 L51 146 L66 158Z"/>
+        <path class="fur ear-fur" d="M90 154 L106 127 Q109 124 111 129 L114 162Z"/>
+        <path class="ear-in" d="M97 154 L107 136 L109 157Z"/>
+        <ellipse class="fur" cx="84" cy="182" rx="37" ry="28"/>
+        <ellipse class="sheen" cx="76" cy="164" rx="16" ry="5"/>
+        <path class="eye-closed" d="M63 183 Q71 189 79 183"/>
+        <path class="eye-closed" d="M91 183 Q99 189 107 183"/>
+        <path class="nose" d="M81 193 Q85 191.5 89 193 L85 197Z"/>
+        <path class="scarf" d="M60 199 Q84 214 110 200 L112 210 Q84 226 58 209Z"/>
+        <path class="scarf-stripe" d="M59 205 Q84 220 111 206"/>
+      </g>
+    </g>
+    <g class="fx-zzz">
+      <text class="z z1" x="122" y="150">z</text>
+      <text class="z z2" x="138" y="128">z</text>
+      <text class="z z3" x="156" y="104">Z</text>
+    </g>
+  </g>
+</svg>

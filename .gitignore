@@ -1,0 +1,8 @@
+node_modules/
+dist/
+smoke-out/
+config.env
+.env
+*.log
+.DS_Store
+nino-data/

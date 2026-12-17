@@ -1,0 +1,15 @@
+{
+  "name": "Nino clásico",
+  "author": "NINO",
+  "type": "svg-rig",
+  "svg": "nino.svg",
+  "css": "nino.css",
+  "aspect": 1,
+  "anchor": { "x": 0.5, "y": 0.94 },
+  "talkMouth": true,
+  "parts": [
+    "pose-sit", "pose-walk", "pose-sleep", "pose-drag",
+    "tail", "head", "ear-l", "ear-r", "eye-l", "eye-r", "pupil", "lid", "mouth-closed", "mouth-open",
+    "scarf", "scarf-end", "fx-think", "fx-question", "fx-zzz", "fx-error", "fx-happy", "fx-tear", "fx-work"
+  ]
+}

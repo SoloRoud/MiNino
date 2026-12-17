@@ -1,0 +1,87 @@
+# Publica una release con los instaladores cuando se sube una etiqueta vX.Y.Z.
+# Las apps instaladas (Windows y Linux AppImage) la detectan solas con electron-updater.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Etiqueta existente a (re)publicar, p. ej. v0.2.0'
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+
+jobs:
+  draft:
+    name: Preparar borrador
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - name: La etiqueta debe coincidir con la versión de package.json
+        run: |
+          V="$(node -p "require('./package.json').version")"
+          if [ "v$V" != "$TAG" ]; then
+            echo "::error::La etiqueta $TAG no coincide con package.json ($V)"; exit 1
+          fi
+      - name: Crear borrador si no existe
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "La release $TAG ya existe"
+          else
+            gh release create "$TAG" --draft --verify-tag --title "Minino ${TAG#v}" --generate-notes
+          fi
+
+  build:
+    name: Instaladores (${{ matrix.os }})
+    needs: draft
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            args: --linux
+          - os: windows-latest
+            args: --win
+          - os: macos-latest
+            args: --mac
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Construir y subir a la release
+        run: npx electron-builder ${{ matrix.args }} --publish always
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+
+  publish:
+    name: Publicar release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Comprobar que están los ficheros de actualización y publicar
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view "$TAG" --json assets --jq '.assets[].name' | tee assets.txt
+          for f in latest.yml latest-linux.yml latest-mac.yml; do
+            grep -qx "$f" assets.txt || { echo "::error::Falta $f"; exit 1; }
+          done
+          gh release edit "$TAG" --draft=false --latest

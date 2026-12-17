@@ -1,0 +1,31 @@
+:root { --size: 150px; }
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; -webkit-user-select: none; cursor: default; }
+#root { position: fixed; inset: 0; transition: opacity 0.2s; }
+#stage { position: absolute; left: 50%; bottom: 0; width: var(--size); height: var(--size); margin-left: calc(var(--size) / -2); pointer-events: none; }
+#stage svg { width: 100%; height: 100%; display: block; pointer-events: none; }
+#stage svg * { pointer-events: visiblePainted; }
+#stage svg :is(.shadow, .glow, .sheen, .fx-glasses, .fx-work, .fx-think, .fx-question, .fx-error, .fx-happy, .fx-tear, .fx-zzz, .z) { pointer-events: none; }
+#stage img.sprite { width: 100%; height: 100%; object-fit: contain; object-position: bottom; display: block; pointer-events: auto; image-rendering: auto; }
+#stage.grab, #stage.grab * { cursor: grab; }
+#stage.grabbing, #stage.grabbing * { cursor: grabbing; }
+
+/* Globo de texto: oscuro, con el amarillo de los ojos de Nino y el rojo de su bufanda */
+.bubble {
+  position: absolute; left: 50%; bottom: calc(var(--size) * 0.94); transform: translateX(-50%);
+  width: max-content; max-width: min(270px, calc(100% - 16px));
+  padding: 10px 14px 11px; border-radius: 16px 16px 16px 6px;
+  background: #1b1824; color: #f3eee6; border: 1.5px solid #f6c21c;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.45), inset 0 -3px 0 #d62839;
+  font: 500 13.5px/1.38 ui-rounded, "SF Pro Rounded", -apple-system, "Helvetica Neue", sans-serif;
+  pointer-events: auto; cursor: pointer; opacity: 0; transition: opacity 0.18s ease, transform 0.18s ease;
+  word-wrap: break-word; overflow-wrap: anywhere;
+}
+.bubble.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.bubble:not(.show) { transform: translateX(-50%) translateY(6px); pointer-events: none; }
+.bubble::after {
+  content: ""; position: absolute; left: 50%; bottom: -8px; width: 12px; height: 12px; margin-left: -6px;
+  background: #1b1824; border-right: 1.5px solid #f6c21c; border-bottom: 1.5px solid #f6c21c; transform: rotate(45deg);
+}
+.bubble.sticky { border-color: #ef3b4e; }
+.bubble.sticky::after { border-color: #ef3b4e; }
+@media (prefers-reduced-motion: reduce) { .bubble { transition: none; } }

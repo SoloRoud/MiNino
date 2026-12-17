@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob:; font-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nino</title>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <div id="app">
+    <header id="top">
+      <div class="drag"></div>
+      <div id="who">
+        <div id="portrait" aria-hidden="true"></div>
+        <div id="who-text">
+          <div id="who-name">Nino</div>
+          <div id="who-state" aria-live="polite">Despierto</div>
+        </div>
+        <button id="btn-auto" class="chip ghost" title="Modo autónomo: Nino actúa sin preguntar en lo corriente" aria-pressed="false">🤖 Autónomo</button>
+        <button id="btn-mute" class="chip" hidden title="Callar a Nino (Esc)">🔇 Callar</button>
+        <button id="btn-voice" class="chip ghost" title="Voz de Nino: activada" aria-pressed="true">🔊</button>
+        <button id="btn-stop" class="chip danger" hidden title="Detener lo que está haciendo (Esc)">Detener</button>
+      </div>
+      <nav id="tabs" role="tablist">
+        <button role="tab" data-view="chat" aria-selected="true">Chat</button>
+        <button role="tab" data-view="tools">Herramientas<span id="tools-badge" class="badge" hidden></span></button>
+        <button role="tab" data-view="inbox">Avisos<span id="inbox-badge" class="badge" hidden></span></button>
+        <button role="tab" data-view="settings">Ajustes</button>
+      </nav>
+      <div id="stripe" class="stripe" aria-hidden="true"></div>
+    </header>
+    <main id="views">
+      <section id="view-chat" class="view" role="tabpanel"></section>
+      <section id="view-tools" class="view" role="tabpanel" hidden></section>
+      <section id="view-inbox" class="view scroll" role="tabpanel" hidden></section>
+      <section id="view-settings" class="view" role="tabpanel" hidden></section>
+    </main>
+  </div>
+  <div id="auto-menu" role="menu" hidden>
+    <button role="menuitem" data-min="60">1 hora</button>
+    <button role="menuitem" data-min="240">4 horas</button>
+    <button role="menuitem" data-min="480">8 horas</button>
+    <button role="menuitem" data-min="session">Hasta cerrar Nino</button>
+  </div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="ui.js"></script>
+  <script src="chat.js"></script>
+  <script src="mic.js"></script>
+  <script src="tools.js"></script>
+  <script src="extras.js"></script>
+  <script src="inbox.js"></script>
+  <script src="settings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

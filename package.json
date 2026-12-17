@@ -1,0 +1,188 @@
+{
+  "name": "minino",
+  "productName": "Minino",
+  "version": "0.1.0",
+  "description": "Minino — mascota de escritorio con IA (Groq): un gato que te escucha, te ayuda y vive en tu pantalla. Windows, macOS y Linux.",
+  "main": "src/main/main.js",
+  "license": "GPL-3.0-only",
+  "author": {
+    "name": "SoloRoud",
+    "url": "https://github.com/SoloRoud"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "test": "node --test --test-concurrency=1 \"tests/**/*.test.js\"",
+    "smoke": "node scripts/run-smoke.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --mac",
+    "icons": "node scripts/render-icons.js",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win",
+    "dist:linux": "electron-builder --linux",
+    "dist:all": "electron-builder --mac --win --linux"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "imapflow": "^2.12.4",
+    "mailparser": "^3.15.5",
+    "node-ical": "^0.27.7",
+    "nodemailer": "^10.6.7",
+    "playwright-core": "^1.65.2"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "smtp-server": "^3.21.12",
+    "ws": "^8.23.3"
+  },
+  "build": {
+    "appId": "io.github.soloroud.minino",
+    "productName": "Minino",
+    "copyright": "Copyright © SoloRoud · GPL-3.0",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "skins/**/*",
+      "assets/**/*",
+      "package.json",
+      "!**/*.test.js"
+    ],
+    "asarUnpack": [],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "extendInfo": {
+        "LSUIElement": true,
+        "NSMicrophoneUsageDescription": "Minino usa el micrófono solo cuando tú activas la conversación por voz o la escucha por nombre.",
+        "NSAppleEventsUsageDescription": "Minino puede pedir permiso para controlar otras aplicaciones solo si tú se lo pides."
+      },
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "Minino-Setup-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "icon": "build/icon.png",
+      "category": "Utility",
+      "synopsis": "Mascota de escritorio con IA",
+      "maintainer": "SoloRoud <noreply@github.com>",
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "tar.gz",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "desktop": {
+        "entry": {
+          "Name": "Minino",
+          "Comment": "Mascota de escritorio con IA",
+          "Categories": "Utility;",
+          "MimeType": "x-scheme-handler/nino;"
+        }
+      },
+      "executableName": "minino"
+    },
+    "deb": {
+      "depends": [
+        "libgtk-3-0",
+        "libnotify4",
+        "libnss3",
+        "libxss1",
+        "libxtst6",
+        "libatspi2.0-0",
+        "libuuid1",
+        "libsecret-1-0"
+      ],
+      "recommends": [
+        "espeak-ng",
+        "pulseaudio-utils"
+      ]
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "SoloRoud",
+      "repo": "MiNino",
+      "releaseType": "draft"
+    },
+    "protocols": [
+      {
+        "name": "Minino",
+        "schemes": [
+          "nino"
+        ]
+      }
+    ],
+    "artifactName": "Minino-${version}-${os}-${arch}.${ext}",
+    "dmg": {
+      "artifactName": "Minino-${version}-${arch}.${ext}"
+    }
+  },
+  "homepage": "https://github.com/SoloRoud/MiNino",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SoloRoud/MiNino.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SoloRoud/MiNino/issues"
+  }
+}
