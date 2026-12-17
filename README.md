@@ -9,9 +9,9 @@ Los instaladores están en **[Releases → última versión](https://github.com/
 | Sistema | Fichero | Se actualiza solo |
 |---|---|---|
 | Windows 10/11 (x64) | `Minino-Setup-<versión>-x64.exe` (o el `.zip` portable) | Sí |
-| macOS (Apple Silicon / Intel) | `Minino-<versión>-mac-arm64.dmg` / `-x64.dmg` | Te avisa y abre la descarga |
-| Linux (x64) | `Minino-<versión>-linux-x64.AppImage` | Sí |
-| Linux (x64) | `.deb` o `.tar.gz` | Te avisa y abre la descarga |
+| macOS (Apple Silicon / Intel) | `Minino-<versión>-arm64.dmg` (Apple Silicon) / `Minino-<versión>-x64.dmg` (Intel) | Te avisa y abre la descarga |
+| Linux (x64) | `Minino-<versión>-linux-x86_64.AppImage` | Sí |
+| Linux (x64) | `…-linux-amd64.deb` o `…-linux-x64.tar.gz` | Te avisa y abre la descarga |
 
 Las apps **no están firmadas** (no hay certificado de pago): Windows mostrará SmartScreen («Más información → Ejecutar de todas formas») y en macOS la primera vez hay que hacer clic derecho → Abrir. En Linux, `chmod +x` al AppImage y ejecútalo.
 
