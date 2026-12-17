@@ -1,49 +1,52 @@
-# Publica una release con los instaladores cuando se sube una etiqueta vX.Y.Z.
-# Las apps instaladas (Windows y Linux AppImage) la detectan solas con electron-updater.
+# Cada vez que se sube a main un package.json con una versión nueva, construye los
+# instaladores y publica la release vX.Y.Z. Las apps instaladas la detectan solas
+# (electron-updater): Windows y Linux AppImage se actualizan; macOS y .deb avisan.
 name: Release
 
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: [package.json]
   workflow_dispatch:
-    inputs:
-      tag:
-        description: 'Etiqueta existente a (re)publicar, p. ej. v0.2.0'
-        required: true
 
 permissions:
   contents: write
 
-env:
-  TAG: ${{ github.event.inputs.tag || github.ref_name }}
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   draft:
     name: Preparar borrador
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+      skip: ${{ steps.v.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.TAG }}
-      - name: La etiqueta debe coincidir con la versión de package.json
-        run: |
-          V="$(node -p "require('./package.json').version")"
-          if [ "v$V" != "$TAG" ]; then
-            echo "::error::La etiqueta $TAG no coincide con package.json ($V)"; exit 1
-          fi
-      - name: Crear borrador si no existe
+      - id: v
+        name: Leer versión y ver si ya está publicada
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "La release $TAG ya existe"
+          V="$(node -p "require('./package.json').version")"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          STATE="$(gh release list --limit 200 --json tagName,isDraft --jq ".[] | select(.tagName==\"v$V\") | .isDraft")"
+          if [ "$STATE" = "false" ]; then
+            echo "La release v$V ya está publicada: no hay nada que hacer."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
           else
-            gh release create "$TAG" --draft --verify-tag --title "Minino ${TAG#v}" --generate-notes
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+            if [ -z "$STATE" ]; then
+              gh release create "v$V" --draft --target "$GITHUB_SHA" --title "Minino $V" --generate-notes
+            fi
           fi
 
   build:
     name: Instaladores (${{ matrix.os }})
     needs: draft
+    if: needs.draft.outputs.skip == 'false'
     strategy:
       fail-fast: false
       matrix:
@@ -57,8 +60,6 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ env.TAG }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -72,16 +73,19 @@ jobs:
 
   publish:
     name: Publicar release
-    needs: build
+    needs: [draft, build]
     runs-on: ubuntu-latest
     steps:
-      - name: Comprobar que están los ficheros de actualización y publicar
+      - name: Comprobar ficheros de actualización y publicar
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_REPO: ${{ github.repository }}
+          V: ${{ needs.draft.outputs.version }}
         run: |
-          gh release view "$TAG" --json assets --jq '.assets[].name' | tee assets.txt
+          ID="$(gh api "repos/$GH_REPO/releases?per_page=100" --jq ".[] | select(.tag_name==\"v$V\") | .id" | head -1)"
+          [ -n "$ID" ] || { echo "::error::No encuentro el borrador v$V"; exit 1; }
+          gh api "repos/$GH_REPO/releases/$ID" --jq '.assets[].name' | tee assets.txt
           for f in latest.yml latest-linux.yml latest-mac.yml; do
             grep -qx "$f" assets.txt || { echo "::error::Falta $f"; exit 1; }
           done
-          gh release edit "$TAG" --draft=false --latest
+          gh api -X PATCH "repos/$GH_REPO/releases/$ID" -F draft=false -f make_latest=true

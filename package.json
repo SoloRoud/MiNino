@@ -3,6 +3,13 @@
   "productName": "Minino",
   "version": "0.1.0",
   "description": "Minino — mascota de escritorio con IA (Groq): un gato que te escucha, te ayuda y vive en tu pantalla. Windows, macOS y Linux.",
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "ai",
+    "groq",
+    "assistant"
+  ],
   "main": "src/main/main.js",
   "license": "GPL-3.0-only",
   "author": {

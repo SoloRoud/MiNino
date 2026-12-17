@@ -24,11 +24,12 @@ Minino busca versiones nuevas en las Releases de este repositorio 30 segundos de
 - **macOS, `.deb` y `.tar.gz`**: te avisa de que hay versión nueva y abre la página de descarga. Una app de macOS sin firmar no puede reemplazarse sola; con un certificado de Apple Developer sería automático también.
 
 ### Publicar una versión nueva (para quien mantiene el repo)
+Sube la versión en `package.json` y haz push a `main`:
 ```bash
-npm version minor        # o patch / major: sube package.json y crea la etiqueta vX.Y.Z
-git push --follow-tags
+npm version minor --no-git-tag-version   # o patch / major
+git commit -am "Minino X.Y.Z" && git push
 ```
-La acción de GitHub **Release** (`.github/workflows/release.yml`) comprueba que la etiqueta coincide con `package.json`, construye en paralelo Windows, macOS y Linux, sube instaladores y ficheros `latest*.yml` a un borrador y, cuando están los tres, lo publica. Desde ese momento las apps instaladas la detectan. Si falla una plataforma, la release queda en borrador y no llega a nadie.
+La acción de GitHub **Release** (`.github/workflows/release.yml`) se lanza cuando cambia `package.json` en `main`: si la versión aún no está publicada, construye en paralelo Windows, macOS y Linux, sube instaladores y ficheros `latest*.yml` a un borrador y, cuando están los tres, lo publica y crea la etiqueta `vX.Y.Z`. Desde ese momento las apps instaladas la detectan. Si falla una plataforma, la release queda en borrador y no llega a nadie (se puede relanzar desde la pestaña Actions).
 
 ## Desarrollo
 ```bash
